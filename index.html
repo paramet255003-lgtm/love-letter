@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>จดหมายถึงคนที่รัก</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Charm:wght@700&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rose:#e8457c;--pink:#ffc2d6;--blush:#ffe8f0;--ink:#6b2741}
+*{box-sizing:border-box;margin:0}
+body{font-family:Mali,sans-serif;color:var(--ink);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px 16px;text-align:center;
+background:radial-gradient(#fff 3px,transparent 4px) 0 0/36px 36px,var(--blush)}
+main{width:100%;max-width:440px}
+section{display:none}section.on{display:block}
+h1{font:2rem/1.4 Itim,cursive;color:var(--rose);margin-bottom:12px}
+.card{background:#fff;border:3px solid var(--pink);border-radius:28px;padding:24px;box-shadow:0 10px 0 var(--pink);text-align:left}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);padding:10px 14px;border:2px solid var(--pink);border-radius:14px;background:#fffafc}
+textarea{min-height:130px;resize:vertical}
+button{font:600 1.05rem Mali,sans-serif;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:12px 24px;margin-top:16px;width:100%;cursor:pointer;box-shadow:0 4px 0 #b92b5c}
+button.soft{background:#fff;color:var(--rose);box-shadow:0 0 0 2px var(--pink) inset}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#link{font-size:.8rem;margin-top:12px}
+.env{position:relative;width:260px;height:170px;margin:60px auto 40px;background:var(--pink);border-radius:14px}
+.env:before,.env:after{content:"";position:absolute;inset:0;border-radius:14px}
+.env:before{background:#ffadc8;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env:after{background:#ff93b6;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .6s;z-index:3}
+.seal{position:absolute;left:50%;top:60%;translate:-50% -50%;z-index:4;font-size:3rem;color:var(--rose);text-shadow:0 0 0 #fff,0 3px 0 #fff;transition:opacity .3s}
+.paper{position:absolute;inset:14px 18px;background:#fff;border-radius:8px;z-index:1;transition:transform .8s .5s}
+.env.wait{animation:float 2.4s ease-in-out infinite}
+.env.shake{animation:shake .25s 6}
+.env.open:after{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}.env.open .paper{transform:translateY(-80px)}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes shake{25%{rotate:-6deg}75%{rotate:6deg}}
+#count{display:flex;gap:8px;justify-content:center;margin-top:16px}
+#count div{background:#fff;border-radius:16px;padding:8px 0;width:70px;font-size:.8rem}
+#count b{display:block;font:1.8rem Itim;color:var(--rose)}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;margin:12px 0;font-size:1.1rem}
+#letter.on{animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{scale:.3;opacity:0}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:radial-gradient(ellipse at top,#fff 0,#ffe3ee 45%,#f9a8c5 100%) fixed}
+h1{font-family:'Great Vibes',Charm,cursive;font-size:2.6rem;line-height:1.35;color:#c2255c;text-shadow:0 2px 0 #fff,0 0 24px #fff}
+.card{border:2px solid #d4a64a;outline:6px solid #fff;box-shadow:0 0 0 8px #e9c675,0 24px 60px #c2255c55;margin:8px;background:linear-gradient(160deg,#fff,#fff5f8)}
+.orn{color:#b8862f;letter-spacing:.5em;text-align:center;margin-bottom:8px}
+button:not(.soft){background:linear-gradient(110deg,#c2255c,#ff6fa0,#c2255c);border:2px solid #f3d58c}
+.seal{color:#c9932e}
+.petal{position:fixed;top:-30px;pointer-events:none;color:#ff7aa8;animation:fall linear infinite}
+.petal:nth-of-type(3n){color:#d4a64a}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+#player iframe{width:100%;border:0;border-radius:16px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="write">
+<h1>Goodbye 2026,<br>hello 2027!</h1>
+<p class="orn">✦ ❦ ✦</p>
+<form class="card" id="form">
+<label for="f">จากใคร</label><input id="f" required maxlength="40" placeholder="ชื่อของคุณ">
+<label for="t">ถึงใคร</label><input id="t" required maxlength="40" placeholder="ชื่อคนพิเศษ">
+<label for="m">ข้อความ</label><textarea id="m" required maxlength="600" placeholder="อยากบอกอะไรเขา..."></textarea>
+<label for="o">เปิดได้เมื่อ</label><input id="o" type="datetime-local" required>
+<label for="s">ลิงก์เพลง YouTube หรือ Spotify (ไม่ใส่ก็ได้)</label><input id="s" type="url" placeholder="https://...">
+<button>สร้างลิงก์จดหมาย</button>
+<div id="out" hidden>
+<input id="link" readonly aria-label="ลิงก์จดหมาย">
+<button type="button" id="copy">คัดลอกลิงก์</button>
+<button type="button" class="soft" id="preview">ดูตัวอย่างตอนเปิด</button>
+</div>
+</form>
+</section>
+
+<section id="closed">
+<h1 id="who"></h1>
+<div class="env wait" id="env"><div class="paper"></div><div class="seal">♥</div></div>
+<p id="hint" aria-live="polite"></p>
+<div id="count"></div>
+<button id="open" hidden>เปิดจดหมาย 💝</button>
+</section>
+
+<section id="letter">
+<article class="card">
+<h1 id="to"></h1><p id="msg"></p><p id="from" style="text-align:right;font-weight:600"></p>
+</article>
+<div id="player"></div>
+<button id="again">จุดพลุอีกครั้ง 🎆</button>
+<button class="soft" id="reply">เขียนจดหมายของฉัน</button>
+</section>
+</main>
+<canvas id="c" aria-hidden="true"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+let data,timer,isPreview=false;
+function embed(link){
+  try{
+    const u=new URL(link),h=u.hostname.replace(/^(www|m|music)\./,''),part=u.pathname.split('/').filter(Boolean);
+    const yt=h==='youtu.be'?part[0]:h==='youtube.com'?u.searchParams.get('v')||(['shorts','live','embed'].includes(part[0])&&part[1]):null;
+    if(yt&&/^[\w-]{11}$/.test(yt))return{src:`https://www.youtube.com/embed/${yt}?autoplay=1&playsinline=1`,h:220};
+    if(h==='open.spotify.com'){
+      if(part[0].startsWith('intl-'))part.shift();
+      if(/^(track|album|playlist|episode)$/.test(part[0])&&/^\w+$/.test(part[1]))return{src:`https://open.spotify.com/embed/${part[0]}/${part[1]}`,h:152};
+    }
+  }catch{}
+  return null;
+}
+function music(){
+  const e=data.s&&embed(data.s);if(!e)return;
+  const f=document.createElement('iframe');
+  f.src=e.src;f.height=e.h;f.title='เพลงประกอบจดหมาย';f.allow='autoplay; encrypted-media';
+  $('player').append(f);
+}
+
+function closed(){
+  $('player').textContent='';
+  show('closed');clearInterval(timer);
+  $('env').className='env wait';
+  $('who').textContent=`คุณ${data.t} มีจดหมายจาก ${data.f}`;
+  const tick=()=>{
+    const left=Math.max(0,isPreview?0:data.o-Date.now()),s=Math.ceil(left/1000);
+    $('open').hidden=left>0;
+    $('count').hidden=!left;
+    $('hint').textContent=left?'เปิดได้วันที่ '+new Date(data.o).toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'}):'ถึงเวลาแล้ว! พร้อมไหม';
+    $('count').innerHTML=[[s/86400,'วัน'],[s/3600%24,'ชั่วโมง'],[s/60%60,'นาที'],[s%60,'วินาที']].map(([v,n])=>`<div><b>${Math.floor(v)}</b>${n}</div>`).join('');
+    if(!left)clearInterval(timer);
+  };
+  timer=setInterval(tick,500);tick();
+}
+
+$('open').onclick=()=>{
+  $('open').hidden=true;$('hint').textContent='กำลังเปิด...';
+  $('env').className='env shake';
+  setTimeout(()=>$('env').className='env open',1500);
+  setTimeout(()=>{
+    $('to').textContent='ถึง '+data.t;$('msg').textContent=data.m;$('from').textContent='รักจาก '+data.f+' ♥';
+    $('reply').textContent=isPreview?'กลับไปแก้ไข':'เขียนจดหมายของฉัน';
+    show('letter');music();fireworks();
+  },3000);
+};
+
+const cv=$('c'),x=cv.getContext('2d');let parts=[],raf;
+function burst(){
+  const w=innerWidth,h=innerHeight,px=w*(.15+Math.random()*.7),py=h*(.1+Math.random()*.45);
+  const color=['#ff3d7f','#ff8fb3','#ffb703','#b15cff','#ff5d5d'][Math.random()*5|0];
+  const heart=Math.random()<.4;
+  for(let i=0;i<60;i++){
+    const a=i/60*Math.PI*2,r=Math.random()*3+2;
+    const vx=heart?16*Math.sin(a)**3/4:Math.cos(a)*r;
+    const vy=heart?-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/4:Math.sin(a)*r;
+    parts.push({x:px,y:py,vx,vy,life:1,color});
+  }
+}
+function draw(){
+  x.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=p.vy*.96+.05;p.life-=.012;
+    x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.color;
+    x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill();
+  }
+  raf=requestAnimationFrame(draw);
+}
+function fireworks(){
+  cv.width=innerWidth;cv.height=innerHeight;cancelAnimationFrame(raf);draw();
+  const n=matchMedia('(prefers-reduced-motion:reduce)').matches?1:24;
+  for(let i=0;i<n;i++)setTimeout(burst,i*280);
+}
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  data={f:$('f').value.trim(),t:$('t').value.trim(),m:$('m').value.trim(),o:new Date($('o').value).getTime(),s:$('s').value.trim()};
+  $('s').setCustomValidity(data.s&&!embed(data.s)?'ใช้ลิงก์เพลงจาก YouTube หรือ Spotify นะ':'');
+  if(!$('s').reportValidity())return;
+  $('link').value=location.href.split('#')[0]+'#'+enc(data);
+  $('out').hidden=false;$('copy').textContent='คัดลอกลิงก์';
+};
+$('form').oninput=()=>{$('out').hidden=true;$('s').setCustomValidity('')};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('link').value)}
+  catch{$('link').select();document.execCommand('copy')}
+  $('copy').textContent='คัดลอกแล้ว ✓';
+};
+$('preview').onclick=()=>{isPreview=true;closed()};
+$('again').onclick=fireworks;
+$('reply').onclick=()=>{
+  parts=[];$('player').textContent='';
+  if(isPreview){isPreview=false;show('write')}
+  else{history.replaceState(null,'',location.href.split('#')[0]);show('write')}
+};
+function start(){
+  isPreview=false;
+  try{
+    if(location.hash.length>1){
+      data=dec(location.hash.slice(1));
+      if(!data.t||!data.f||!data.m||!Number.isFinite(data.o))throw 0;
+      return closed();
+    }
+  }catch{alert('ลิงก์จดหมายไม่ครบ ลองคัดลอกใหม่อีกครั้งนะ')}
+  show('write');
+}
+for(let i=0;i<22;i++){
+  const p=document.createElement('span');p.className='petal';p.textContent=i%3?'❀':'✦';
+  p.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  document.body.append(p);
+}
+if(Date.now()<new Date('2027-01-01T00:00').getTime())$('o').value='2027-01-01T00:00';
+addEventListener('hashchange',start);
+start();
+</script>
+</body>
+</html>
