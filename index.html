@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>จดหมายถึงคนที่รัก</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Charm:wght@700&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,600&family=Cormorant+Garamond:wght@500;700&family=Trirong:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--rose:#e8457c;--pink:#ffc2d6;--blush:#ffe8f0;--ink:#6b2741}
 *{box-sizing:border-box;margin:0}
@@ -52,12 +52,18 @@ button:not(.soft){background:linear-gradient(110deg,#c2255c,#ff6fa0,#c2255c);bor
 @keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
 #player iframe{width:100%;border:0;border-radius:16px;margin-top:20px}
 @media(prefers-reduced-motion:reduce){.petal{display:none}}
+body,input,textarea,button{font-family:'Cormorant Garamond',Trirong,serif}
+h1{font-family:'Great Vibes',Trirong,serif;font-style:normal;font-weight:400;font-size:2.6rem}
+#count b{font-family:'Playfair Display',serif}
+*{font-variant-numeric:lining-nums tabular-nums}
+.num,#count b{font-family:Trirong,serif;font-weight:600}
+.num{font-size:.8em}
 </style>
 </head>
 <body>
 <main>
 <section id="write">
-<h1>Goodbye 2026,<br>hello 2027!</h1>
+<h1>Goodbye <span class="num">2026</span>,<br>hello <span class="num">2027</span>!</h1>
 <p class="orn">✦ ❦ ✦</p>
 <form class="card" id="form">
 <label for="f">จากใคร</label><input id="f" required maxlength="40" placeholder="ชื่อของคุณ">
