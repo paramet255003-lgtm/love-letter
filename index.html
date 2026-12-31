@@ -101,8 +101,17 @@ h1{font-family:'Great Vibes',Trirong,serif;font-style:normal;font-weight:400;fon
 <script>
 const $=id=>document.getElementById(id);
 const show=id=>document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
-const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pipe=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+async function enc(o){
+  const u=new TextEncoder().encode(JSON.stringify(o));
+  return window.CompressionStream?'z.'+b64(await pipe(u,new CompressionStream('deflate-raw'))):b64(u);
+}
+async function dec(t){
+  const u=t.startsWith('z.')?await pipe(unb64(t.slice(2)),new DecompressionStream('deflate-raw')):unb64(t);
+  return JSON.parse(new TextDecoder().decode(u));
+}
 let data,timer,isPreview=false;
 function embed(link){
   try{
@@ -178,12 +187,13 @@ function fireworks(){
   for(let i=0;i<n;i++)setTimeout(burst,i*280);
 }
 
-$('form').onsubmit=e=>{
+$('form').onsubmit=async e=>{
   e.preventDefault();
   data={f:$('f').value.trim(),t:$('t').value.trim(),m:$('m').value.trim(),o:new Date($('o').value).getTime(),s:$('s').value.trim()};
   $('s').setCustomValidity(data.s&&!embed(data.s)?'ใช้ลิงก์เพลงจาก YouTube หรือ Spotify นะ':'');
   if(!$('s').reportValidity())return;
-  $('link').value=location.href.split('#')[0]+'#'+enc(data);
+  data.s=data.s.replace(/[?&](si|utm_[a-z]+|fbclid)=[^&]*/g,'');
+  $('link').value=location.origin+location.pathname+'?openExternalBrowser=1#'+await enc(data);
   $('out').hidden=false;$('copy').textContent='คัดลอกลิงก์';
 };
 $('form').oninput=()=>{$('out').hidden=true;$('s').setCustomValidity('')};
@@ -199,11 +209,11 @@ $('reply').onclick=()=>{
   if(isPreview){isPreview=false;show('write')}
   else{history.replaceState(null,'',location.href.split('#')[0]);show('write')}
 };
-function start(){
+async function start(){
   isPreview=false;
   try{
     if(location.hash.length>1){
-      data=dec(location.hash.slice(1));
+      data=await dec(location.hash.slice(1));
       if(!data.t||!data.f||!data.m||!Number.isFinite(data.o))throw 0;
       return closed();
     }
